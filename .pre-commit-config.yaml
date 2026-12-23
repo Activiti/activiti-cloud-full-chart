@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/norwoodj/helm-docs
-    rev: 233a2cef8557a57bae0e6d5b703493728c777b13 # frozen: v1.15.1
+    rev: 5580cba648acd95542447c4240c78a65a01db437 # frozen: v1.16.1
     hooks:
       - id: helm-docs
   - repo: https://github.com/Alfresco/alfresco-build-tools
