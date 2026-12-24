@@ -236,16 +236,36 @@ Running on GH Actions.
 
 For Dependabot PRs to be validated by CI, the label "CI" should be added to the PR.
 
+Requires the following variables to be set:
+
+| Name              | Description                                   |
+| ----------------- | --------------------------------------------- |
+| BOT_APP_CLIENT_ID | Client ID of the `activiti-ci-bot` GitHub App |
+| HXPS_GIT_USERNAME | Git author name for propagation commits       |
+| HXPS_GIT_EMAIL    | Git author email for propagation commits      |
+
 Requires the following secrets to be set:
 
-| Name                         | Description                        |
-| ---------------------------- | ---------------------------------- |
-| BOT_GITHUB_TOKEN             | Token to launch other builds on GH |
-| BOT_GITHUB_USERNAME          | Username to issue propagation PRs  |
-| RANCHER2_URL                 | Rancher URL for tests              |
-| RANCHER2_ACCESS_KEY          | Rancher access key for tests       |
-| RANCHER2_SECRET_KEY          | Rancher secret key for tests       |
-| SLACK_NOTIFICATION_BOT_TOKEN | Token to notify slack on failure   |
+| Name                                | Description                                                  |
+| ----------------------------------- | ------------------------------------------------------------ |
+| BOT_APP_PRIVATE_KEY                 | Private key of the `activiti-ci-bot` GitHub App              |
+| BOT_GITHUB_TOKEN                    | Token to publish the chart, propagate versions and check PRs |
+| BOT_GITHUB_USERNAME                 | Git username to publish the chart                            |
+| HXPS_GIT_COMMIT_SIGNING_PRIVATE_KEY | GPG key to sign propagation commits                          |
+| HXPS_GIT_COMMIT_SIGNING_FINGERPRINT | Fingerprint of the GPG signing key                           |
+| TEAMS_NOTIFICATION_WORKFLOW_WEBHOOK | Teams webhook to notify on failure                           |
+
+### Version propagation auto-merge
+
+`activiti-cloud` opens pull requests here to update the image tags, as
+`activiti-ci-bot[bot]` with the `updatebot` label. The
+`Versions propagation auto-merge` workflow approves them with `GITHUB_TOKEN` and
+enables auto-merge with a short-lived token of the `activiti-ci-bot` GitHub App.
+A `GITHUB_TOKEN` merge would not trigger the release pipeline.
+
+The App must be installed on this repository with read and write access to
+Contents and Pull requests. `BOT_APP_CLIENT_ID` and `BOT_APP_PRIVATE_KEY` are
+set at the Activiti organization level.
 
 ## Formatting
 
